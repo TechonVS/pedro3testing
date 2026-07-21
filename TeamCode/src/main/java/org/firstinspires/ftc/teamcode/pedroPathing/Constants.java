@@ -46,7 +46,8 @@ public class Constants {
 
     static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
-                c.translationalController.set(Controller.pid(.2,0,0));
+                c.forwardTranslationalController.set(Controller.pid(.2,0,0));
+                c.lateralTranslationalController.set(Controller.pid(.15, 0, 0));
                 c.headingController.set(Controller.pid(2, 0, 0.01));
                 c.linearBrakeCoefficients.set(Matrix.diag(0.0788, 0.0788));
                 c.quadraticBrakeCoefficients.set(Matrix.diag(.00191035, .00191035));
