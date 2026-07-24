@@ -27,5 +27,4 @@ dependencies {
     implementation 'com.pedropathing:telemetry:1.0.0'
     implementation 'com.pedropathing:ivy:1.0.0'
     implementation "com.bylazar:fullpanels:1.0.12"
-    implementation "org.solverslib:core:0.3.4" // core
 }

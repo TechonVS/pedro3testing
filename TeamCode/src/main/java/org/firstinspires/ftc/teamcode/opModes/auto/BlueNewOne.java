@@ -1,7 +1,8 @@
 package org.firstinspires.ftc.teamcode.opModes.auto;
 
+import static com.pedropathing.api.Paths.*;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -10,12 +11,11 @@ import static org.firstinspires.ftc.teamcode.OpModeStorage.ks;
 import static org.firstinspires.ftc.teamcode.OpModeStorage.kv;
 import static org.firstinspires.ftc.teamcode.OpModeStorage.pose;
 
+import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.geometry.BezierLine;
 import com.pedropathing.math.Pose;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import com.pedropathing.paths.PathChain;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -36,31 +36,19 @@ public class BlueNewOne extends LinearOpMode {
     Shooter shooter;
     ServoTurret turret;
 
-    Pose startPose = new Pose(56, 7.5, Math.toRadians(90));
-    Pose pickUpOneAlign = new Pose(56, 42, Math.toRadians(180));
-    Pose pickUpOne = new Pose(13, 42);
-    Pose shootPose = new Pose(56, 9, Math.toRadians(90));
-    Pose endPos = new Pose(24, 9);
-
-    PathChain alignPickUpClose, pickUpClose, pickUpCloseToShoot, leave;
+//    Pose startPose = new Pose(56, 7.5, Math.toRadians(90));
+//    Pose pickUpOneAlign = new Pose(56, 42, Math.toRadians(180));
+//    Pose pickUpOne = new Pose(13, 42);
+//    Pose shootPose = new Pose(56, 9, Math.toRadians(90));
+//    Pose endPos = new Pose(24, 9);
+    Pose startPose, pickUpOneAlign, pickUpOne, shootPose, endPos;
 
     public void buildPaths() {
-        alignPickUpClose = follower.pathBuilder()
-                .addPath(new BezierLine(startPose, pickUpOneAlign))
-                .setLinearHeadingInterpolation(startPose.getHeading(), pickUpOneAlign.getHeading())
-                .build();
-        pickUpClose = follower.pathBuilder()
-                .addPath(new BezierLine(pickUpOneAlign, pickUpOne))
-                .setConstantHeadingInterpolation(pickUpOneAlign.getHeading())
-                .build();
-        pickUpCloseToShoot = follower.pathBuilder()
-                .addPath(new BezierLine(pickUpOne, shootPose))
-                .setLinearHeadingInterpolation(pickUpOneAlign.getHeading(), shootPose.getHeading())
-                .build();
-        leave = pickUpCloseToShoot = follower.pathBuilder()
-                .addPath(new BezierLine(shootPose, endPos))
-                .setConstantHeadingInterpolation(shootPose.getHeading())
-                .build();
+        PoseFactory p = PoseFactory.degrees();
+        startPose = p.of(56, 7.5, 90);
+        pickUpOneAlign = p.of(56,42,180);
+        pickUpOne = p.of(13, 42, 180);
+        shootPose = p.of(24, 9, 90);
     }
 
     public Command autoRoutine() {
@@ -74,19 +62,19 @@ public class BlueNewOne extends LinearOpMode {
                 intake.transfer(),
                 waitMs(2000),
                 //pickup close
-//                follow(follower, alignPickUpClose),
-//                intake.stopperClose(),
-//                intake.transfer(),
-//                follow(follower, pickUpClose),
-//                waitMs(1000),
-//                follow(follower, pickUpCloseToShoot),
-//                //shoot pickup close
-//                waitMs(1500),
-//                intake.stopperOpen(),
-//                intake.transfer(),
-//                waitMs(2000)
+                instant(() -> follower.follow(line(startPose, pickUpOneAlign).linear(startPose, pickUpOneAlign))),
+                intake.stopperClose(),
+                intake.transfer(),
+                instant(() -> follower.follow(line(pickUpOneAlign, pickUpOne).linear(pickUpOneAlign, pickUpOne))),
+                waitMs(1000),
+                instant(() -> follower.follow(line(pickUpOne, startPose).linear(pickUpOne, startPose))),
+                //shoot pickup close
+                waitMs(1500),
+                intake.stopperOpen(),
+                intake.transfer(),
+                waitMs(2000),
                 //leave
-                follow(follower, leave)
+                instant(() -> follower.follow(line(startPose, endPos).constant(startPose)))
         );
     }
 
@@ -99,7 +87,7 @@ public class BlueNewOne extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         buildPaths();
         follower.setPose(startPose);
-follower.update();
+        follower.update();
         waitForStart();
         schedule(autoRoutine());
         OpModeStorage.alliance = this.alliance;

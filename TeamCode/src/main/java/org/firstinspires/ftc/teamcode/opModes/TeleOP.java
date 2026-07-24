@@ -13,8 +13,8 @@ import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
-import com.seattlesolvers.solverslib.util.TelemetryData;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.Alliance;
 import org.firstinspires.ftc.teamcode.OpModeStorage;
@@ -39,7 +39,7 @@ import static org.firstinspires.ftc.teamcode.OpModeStorage.pose;
 @TeleOp (name = "TeleOP")
 public class TeleOP extends LinearOpMode {
     Follower follower;
-    TelemetryData telemetryData = new TelemetryData(telemetry);
+    Telemetry telemetryData = telemetry;
     LimeLight limelight;
     Shooter shooter;
     Intake intake;
