@@ -1,10 +1,13 @@
 repositories {
     mavenCentral()
+    maven { url 'https://central.sonatype.com/repository/maven-snapshots' }
+    maven { url = "https://mymaven.bylazar.com/releases" }
+    maven { url "https://repo.dairy.foundation/releases" }
     google() // Needed for androidx
-    maven { url = 'https://central.sonatype.com/repository/maven-snapshots' }
 }
+
 configurations.configureEach {
-    resolutionStrategy.cacheChangingModulesFor(5, 'minutes')
+    resolutionStrategy.cacheChangingModulesFor 5, 'minutes'
 }
 
 dependencies {
@@ -18,12 +21,11 @@ dependencies {
     implementation 'org.firstinspires.ftc:Vision:11.2.0'
     implementation 'androidx.appcompat:appcompat:1.2.0'
 
-    implementation 'com.pedropathing:revhub:3.0.0-SNAPSHOT'
-
-    implementation 'com.pedropathing:telemetry:1.0.0'
-
-    implementation('com.acmerobotics.dashboard:dashboard:0.6.0') {
-        exclude group: 'org.firstinspires.ftc'
+    implementation ('com.pedropathing:revhub:3.0.0-SNAPSHOT'){
+        exclude group: 'org.aspectj', module: 'aspectjtools'
     }
+    implementation 'com.pedropathing:telemetry:1.0.0'
+    implementation 'com.pedropathing:ivy:1.0.0'
+    implementation "com.bylazar:fullpanels:1.0.12"
+    implementation "org.solverslib:core:0.3.4" // core
 }
-
