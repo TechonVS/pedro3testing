@@ -6,17 +6,19 @@ import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.math.Pose;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Vector;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Alliance;
-import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
 
 @Configurable
 public class ServoTurret{
 
-    ServoEx turret1;
-    ServoEx turret2;
+    Servo turret1;
+    Servo turret2;
 
 
 
@@ -65,9 +67,9 @@ public class ServoTurret{
 //        turret.resetEncoder();
 //        turret.setTargetPosition(0);
 //        turret.set(1);
-        turret1 = new ServoEx(hardwareMap, "turret1");
-        turret2 = new ServoEx(hardwareMap, "turret2");
-        turret1.setInverted(false);
+        turret1 = hardwareMap.get(Servo.class, "turret1");
+        turret2 = hardwareMap.get(Servo.class, "turret2");
+        turret1.setDirection(Servo.Direction.FORWARD);
 
 
 
@@ -132,13 +134,13 @@ public class ServoTurret{
         } else if (turretTargetPos < lowerLimit) {
             turretTargetPos = lowerLimit;
         }
-        turret1.set(turretTargetPos + ServoOffset1);
-        turret2.set(turretTargetPos + ServoOffset2);
+        turret1.setPosition(turretTargetPos + ServoOffset1);
+        turret2.setPosition(turretTargetPos + ServoOffset2);
     }
 
     public void TurretRAWSetPos(double pos){
-        turret1.set(pos);
-        turret2.set(pos);
+        turret1.setPosition(pos);
+        turret2.setPosition(pos);
     }
     public Pose moveGoalSOTMThing(double t, Vector velo, Vector accel) {
         //vt - 0.5at^2
@@ -177,6 +179,6 @@ public class ServoTurret{
     public Command pos(double pos){
         return instant(() -> TurretSetPos(pos));
     }
-    public double getPos() { return turret1.get(); }
+    public double getPos() { return turret1.getPosition(); }
 
 }

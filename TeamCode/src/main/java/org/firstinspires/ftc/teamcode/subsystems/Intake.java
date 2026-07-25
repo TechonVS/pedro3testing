@@ -3,18 +3,20 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static com.pedropathing.ivy.commands.Commands.*;
 
 import com.pedropathing.ivy.Command;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorImpl;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.seattlesolvers.solverslib.hardware.motors.Motor;
-import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
-import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 
 public class Intake {
-    MotorEx intake;
-    MotorEx transfer;
-    ServoEx stopper;
+    DcMotorEx intake;
+    DcMotorEx transfer;
+    Servo stopper;
     Telemetry telemetry;
     private Mode mode = Mode.OFF;
     public static double fastPower = -1;
@@ -26,47 +28,47 @@ public class Intake {
 
 
     public Intake(HardwareMap hardwareMap, Telemetry telemetry){
-        intake = new MotorEx(hardwareMap, "intake");
-        transfer = new MotorEx(hardwareMap, "transfer");
-        transfer.setInverted(true);
-        intake.setRunMode(Motor.RunMode.RawPower);
-        intake.setInverted(false);
-        stopper = new ServoEx(hardwareMap, "stopper");
+        intake = hardwareMap.get(DcMotorEx.class, "intake");
+        transfer = hardwareMap.get(DcMotorEx.class,"transfer");
+        transfer.setDirection(DcMotorSimple.Direction.REVERSE);
+        intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        intake.setDirection(DcMotorSimple.Direction.FORWARD);
+        stopper = hardwareMap.get(Servo.class, "stopper");
         this.telemetry = telemetry;
     }
 
     public void run(){
-        intake.set(1);
-        transfer.set(1);
+        intake.setPower(1);
+        transfer.setPower(1);
     }
 
     public void eject(){
-        intake.set(-0.5);
-        transfer.set(-0.5);
+        intake.setPower(-0.5);
+        transfer.setPower(-0.5);
     }
 
     public void kill(){
-        intake.set(0);
-        transfer.set(0);
+        intake.setPower(0);
+        transfer.setPower(0);
     }
 
 
     public void Hold(){
-        intake.set(0.3);
+        intake.setPower(0.3);
     }
     public void openStopper(){
-        stopper.set(0);
+        stopper.setPosition(0);
         stopperOpen = true;
     }
     public void closeStopper(){
-        stopper.set(0.3);
+        stopper.setPosition(0.3);
         stopperOpen = false;
     }
     public void setStopperPos(double pos){
-        stopper.set(pos);
+        stopper.setPosition(pos);
     }
     public double getStopperPos(){
-        return stopper.getRawPosition();
+        return stopper.getPosition();
     }
 
     public Command on() {
@@ -102,20 +104,20 @@ public class Intake {
 
         switch (mode) {
                 case ON:
-                    intake.set(fastPower);
-                    transfer.set(slowPower);
+                    intake.setPower(fastPower);
+                    transfer.setPower(slowPower);
                     break;
                 case OFF:
-                    intake.set(offPower);
-                    transfer.set(offPower);
+                    intake.setPower(offPower);
+                    transfer.setPower(offPower);
                     break;
                 case SHOOTING:
-                    intake.set(fastPower);
-                    transfer.set(fastPower);
+                    intake.setPower(fastPower);
+                    transfer.setPower(fastPower);
                     break;
                 case REVERSE:
-                    intake.set(reversePower);
-                    transfer.set(reversePower);
+                    intake.setPower(reversePower);
+                    transfer.setPower(reversePower);
                     break;
 
             }
@@ -129,8 +131,6 @@ public class Intake {
         ON,
         OFF,
         SHOOTING,
-        SHOOTING_TO_ON,
-        ON_TO_SHOOTING,
         REVERSE
     }
 

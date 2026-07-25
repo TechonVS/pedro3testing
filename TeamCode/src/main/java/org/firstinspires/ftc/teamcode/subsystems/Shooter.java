@@ -2,19 +2,19 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import com.pedropathing.ivy.Command;
 import static com.pedropathing.ivy.commands.Commands.*;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.seattlesolvers.solverslib.controller.PIDFController;
-import com.seattlesolvers.solverslib.controller.wpilibcontroller.SimpleMotorFeedforward;
-import com.seattlesolvers.solverslib.hardware.motors.Motor;
-import com.seattlesolvers.solverslib.hardware.servos.ServoEx;
-import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
-import com.seattlesolvers.solverslib.util.InterpLUT;
-import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+import com.qualcomm.robotcore.hardware.Servo;
+import org.firstinspires.ftc.teamcode.subsystems.utils.InterpLUT;
+import org.firstinspires.ftc.teamcode.subsystems.utils.PIDFController;
+import org.firstinspires.ftc.teamcode.subsystems.utils.SimpleMotorFeedforward;
 
 public class Shooter {
-    private MotorEx shooter1;
-    private MotorEx shooter2;
-    private ServoEx hoodServo;
+    private DcMotorEx shooter1;
+    private DcMotorEx shooter2;
+    private Servo hoodServo;
     InterpLUT speedInterpLUT = new InterpLUT();
     InterpLUT servoPosInterpLUT = new InterpLUT();
     PIDFController shooterPIDF = new PIDFController(0.00001,0,0,0);
@@ -27,21 +27,21 @@ public class Shooter {
     public void run(){
         if (shooting) {
             power = shooterPIDF.calculate(shooter1.getVelocity(), targetVelo) + feedforward.calculate(targetVelo);
-            shooter1.set(power);
-            shooter2.set(power);
+            shooter1.setPower(power);
+            shooter2.setPower(power);
         } else {
-            shooter1.set(0);
-            shooter2.set(0);
+            shooter1.setPower(0);
+            shooter2.setPower(0);
         }
     }
 
     public Shooter(final HardwareMap hardwareMap) {
-        this.shooter1 = new MotorEx(hardwareMap, "shooter1");
-        this.shooter2 = new MotorEx(hardwareMap, "shooter2");
-        this.hoodServo = new ServoEx(hardwareMap, "hoodServo");
-        shooter1.setRunMode(MotorEx.RunMode.RawPower);
-        shooter2.setRunMode(Motor.RunMode.RawPower);
-        shooter1.setInverted(true);
+        this.shooter1 = hardwareMap.get(DcMotorEx.class, "shooter1");
+        this.shooter2 = hardwareMap.get(DcMotorEx.class,  "shooter2");
+        this.hoodServo = hardwareMap.get(Servo.class,  "hoodServo");
+        shooter1.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooter2.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        shooter1.setDirection(DcMotorSimple.Direction.REVERSE);
         //input then output
         //so liek distance then tps ok
         //distace in inches btw
@@ -77,7 +77,7 @@ public class Shooter {
         shooting = true;
     }
     public void hoodPos(double pos){
-        hoodServo.set(pos);
+        hoodServo.setPosition(pos);
     }
     public void setPIDFCoeffs(double kP, double kI, double kD, double kF){
         shooterPIDF.setPIDF(kP,kI,kD,kF);

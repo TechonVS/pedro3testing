@@ -16,10 +16,10 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Constants {
     public static MecanumConfig mecanumConfig = new MecanumConfig(
             c -> {
-                c.frontLeftName.set("lf");
-                c.backLeftName.set("lb");
-                c.frontRightName.set("rf");
-                c.backRightName.set("rb");
+                c.frontLeftName.set("front_left");
+                c.backLeftName.set("back_left");
+                c.frontRightName.set("front_right");
+                c.backRightName.set("back_right");
                 c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
                 c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
                 c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
@@ -31,22 +31,22 @@ public class Constants {
     public static PinpointConfig pinpointConfig = new PinpointConfig(
             c -> {
                 c.name.set("pinpoint");
-                c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
-                c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
-                c.xPodOffset.set(0.0);
-                c.yPodOffset.set(0.0);
+                c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+                c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+                c.xPodOffset.set(-6.74818);
+                c.yPodOffset.set(1.33282);
                 c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
             }
     );
 
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
-                c.brakeController.set(Controller.pid(.2,0,0));
-                c.headingController.set(Controller.pid(2, 0, 0.01));
-                c.linearBrakeCoefficients.set(Matrix.diag(0.0788, 0.0788));
-                c.quadraticBrakeCoefficients.set(Matrix.diag(.00191035, .00191035));
-                c.maxAchievableForwardVelocity.set(81.175);
-                c.maxAchievableStrafeVelocity.set(66.8431);
+                c.brakeController.set(Controller.pid(0.2,0,0));
+                c.headingController.set(Controller.pid(0.75, 0, 0.02));
+                c.linearBrakeCoefficients.set(Matrix.diag(0.09862195851130677, 0.09862195851130677));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0018122004959482967, 0.0018122004959482967));
+                c.maxAchievableForwardVelocity.set(82.98255);
+                c.maxAchievableStrafeVelocity.set(66.6340731);
                 c.maxAchievableForwardDeceleration.set(30.3333);
                 c.maxAchievableStrafeDeceleration.set(62.58098);
             }
