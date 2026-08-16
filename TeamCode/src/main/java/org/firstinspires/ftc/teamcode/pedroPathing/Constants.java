@@ -14,7 +14,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Constants {
-    public static MecanumConfig mecanumConfig = new MecanumConfig(
+    public static MecanumConfig driveConfig = new MecanumConfig(
             c -> {
                 c.frontLeftName.set("front_left");
                 c.backLeftName.set("back_left");
@@ -28,13 +28,15 @@ public class Constants {
             }
     );
 
-    public static PinpointConfig pinpointConfig = new PinpointConfig(
+    public static PinpointConfig localizerConfig = new PinpointConfig(
             c -> {
                 c.name.set("pinpoint");
                 c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
                 c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
-                c.xPodOffset.set(-6.74818);
-                c.yPodOffset.set(1.33282);
+                //c.xPodOffset.set(-6.74818);
+                //c.yPodOffset.set(1.33282);
+                c.xPodOffset.set(0.0);
+                c.yPodOffset.set(0.0);
                 c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
             }
     );
@@ -47,12 +49,10 @@ public class Constants {
                 c.quadraticBrakeCoefficients.set(Matrix.diag(0.0018122004959482967, 0.0018122004959482967));
                 c.maxAchievableForwardVelocity.set(82.98255);
                 c.maxAchievableStrafeVelocity.set(66.6340731);
-                c.maxAchievableForwardDeceleration.set(30.3333);
-                c.maxAchievableStrafeDeceleration.set(62.58098);
             }
     );
 
     public static Follower create(HardwareMap h) {
-        return new Follower(new Pinpoint(h, pinpointConfig), new Mecanum(h, mecanumConfig), new Foresight(foresightConfig));
+        return new Follower(new Pinpoint(h, localizerConfig), new Mecanum(h, driveConfig), new Foresight(foresightConfig));
     }
 }
