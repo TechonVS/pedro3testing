@@ -16,6 +16,8 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.paths.interpolator.Interpolator;
+import com.pedropathing.utils.Timer;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
@@ -62,7 +64,8 @@ public class BlueNewOne extends LinearOpMode {
                 intake.transfer(),
                 waitMs(2000),
                 //pickup close
-                instant(() -> follower.follow(line(startPose, pickUpOneAlign).linear(startPose, pickUpOneAlign))),
+                //instant(() -> follower.follow(line(startPose, pickUpOneAlign).linear(startPose, pickUpOneAlign))),
+                instant(() -> follower.follow(line(startPose, pickUpOneAlign).constant(78))),
                 intake.stopperClose(),
                 intake.transfer(),
                 instant(() -> follower.follow(line(pickUpOneAlign, pickUpOne).linear(pickUpOneAlign, pickUpOne))),
