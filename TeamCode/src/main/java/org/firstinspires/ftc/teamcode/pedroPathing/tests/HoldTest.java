@@ -16,7 +16,9 @@ import java.util.Arrays;
 @TeleOp(group = "4")
 public class HoldTest extends OpMode {
     public static double DISTANCE = 0;
-    public double loops = 0, lastLoop = 0, loopTime = 0;
+    public double loops = 0,
+            lastLoop = 0,
+            loopTime = 0;
     private Path line1, line2;
     private boolean forward;
     private Follower follower;

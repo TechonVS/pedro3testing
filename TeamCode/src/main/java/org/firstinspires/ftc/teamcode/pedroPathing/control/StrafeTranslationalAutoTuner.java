@@ -4,6 +4,7 @@ import static org.firstinspires.ftc.teamcode.pedroPathing.Constants.foresightCon
 
 import android.annotation.SuppressLint;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Vector2D;
@@ -16,11 +17,11 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
 import java.util.ArrayList;
 import java.util.List;
-
+@Configurable
 @TeleOp(group = "3")
 public class StrafeTranslationalAutoTuner extends OpMode {
-    public static double BETA_LARGE = 0.6;
-    public static double BETA_SMALL = 0.9;
+    public static double BETA_LARGE = 0.05;
+    public static double BETA_SMALL = 0.0515;
 
     private static final double POWER = 0.4;
     private static final double RUNTIME = 1.2;

@@ -1,14 +1,16 @@
 package org.firstinspires.ftc.teamcode.pedroPathing;
 
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.algorithm.ForesightConfig;
+import com.pedropathing.algorithm.ForesightV2;
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Matrix;
 import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.OctoQuadConfig;
-import com.pedropathing.revhub.localizers.Pinpoint;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.pedropathing.revhub.localizers.PinpointConfig;
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuad;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
@@ -16,8 +18,12 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
-
+@Configurable
 public class Constants {
+    public static double LARGE_FORWARD_TRANSLATIONAL_kP = 0.385;
+    public static double SMALL_FORWARD_TRANSLATIONAL_kP = 0.415;
+    public static double LARGE_STRAFE_TRANSLATIONAL_kP = 0.385;
+    public static double SMALL_STRAFE_TRANSLATIONAL_kP = 0.415;
     public static MecanumConfig driveConfig = new MecanumConfig(
             c -> {
                 c.frontLeftName.set("front_left");
@@ -54,22 +60,26 @@ public class Constants {
                         Controller.pid(2.9028, 0, 0.3304)
                 ));
                 c.headingFeedforward.set(Controller.dynamicFeedforward(0.1416));
-                Controller largeTranslationalForward = Controller.pid(0.019,0,0).plus(Controller.staticFeedforward(0.0119));
-                Controller smallTranslationalForward = Controller.pid(0.0126,0,0);
-                Controller smallTranslationalLateral = Controller.pid(0.0381,0,0).plus(Controller.staticFeedforward(0.0005));
-                Controller largeTranslationalLateral = Controller.pid(0.0266,0,0).plus(Controller.staticFeedforward(0.01));
-                c.forwardTranslationalController.set(Controller.piecewise(
-                        Controller.staticFeedforward(0)
-                ).put(0.5, smallTranslationalForward).put(2.5, largeTranslationalForward));
-                c.lateralTranslationalController.set(Controller.piecewise(Controller.staticFeedforward(0)).put(0.5, smallTranslationalLateral).put(2.5, largeTranslationalLateral));
-                c.linearBrakeCoefficients.set(Matrix.diag(0.09862195851130677, 0.09862195851130677));
-                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0018122004959482967, 0.0018122004959482967));
-                c.maxAchievableForwardVelocity.set(82.98255);
-                c.maxAchievableStrafeVelocity.set(66.6340731);
+                Controller largeTranslationalForward = Controller.pid(LARGE_FORWARD_TRANSLATIONAL_kP,0,0).plus(Controller.staticFeedforward(0.0119));
+                Controller smallTranslationalForward = Controller.pid(SMALL_FORWARD_TRANSLATIONAL_kP,0,0);
+                Controller smallTranslationalLateral = Controller.pid(SMALL_STRAFE_TRANSLATIONAL_kP,0,0).plus(Controller.staticFeedforward(0.0005));
+                Controller largeTranslationalLateral = Controller.pid(LARGE_STRAFE_TRANSLATIONAL_kP,0,0).plus(Controller.staticFeedforward(0.01));
+                c.forwardTranslationalController.set(Controller.piecewise(smallTranslationalForward).put(2.5, largeTranslationalForward));
+                c.lateralTranslationalController.set(Controller.piecewise(smallTranslationalLateral).put(2.5, largeTranslationalLateral));
+                //c.forwardTranslationalController.set(largeTranslationalForward);
+                //c.lateralTranslationalController.set(largeTranslationalLateral);
+                // forward linear: 0.1323, quadratic: 0.0015
+                //lateral, linear: 0.0502, quadratic: 0.0023
+                c.linearBrakeCoefficients.set(Matrix.diag(0.1323, 0.0502));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0015, 0.0023));
+                c.maxAchievableForwardVelocity.set(69.3391);
+                c.maxAchievableStrafeVelocity.set(53.4156);
+                c.naturalForwardDeceleration.set(83.5806);
+                c.naturalStrafeDeceleration.set(68.7647);
             }
     );
 
     public static Follower create(HardwareMap h) {
-        return new Follower(new Pinpoint(h, localizerConfig), new Mecanum(h, driveConfig), new Foresight(foresightConfig));
+        return new Follower(new PinpointLocalizer(h, localizerConfig), new Mecanum(h, driveConfig), new ForesightV2(foresightConfig));
     }
 }

@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.pedroPathing.control;
 import static org.firstinspires.ftc.teamcode.pedroPathing.Constants.foresightConfig;
 
 import android.annotation.SuppressLint;
+
+import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -13,11 +15,11 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
 import java.util.ArrayList;
 import java.util.List;
-
+@Configurable
 @TeleOp(group = "3")
 public class ForwardTranslationalAutoTuner extends OpMode {
-    public static double BETA_LARGE = 0.6;
-    public static double BETA_SMALL = 0.9;
+    public static double BETA_LARGE = 0.02;
+    public static double BETA_SMALL = 0.0185;
 
     public static double VELOCITY_CORRECTION_AGGRESSIVENESS = 4.3;
     public static double ACCEL_AGGRESSIVENESS = 1.0;
@@ -102,7 +104,6 @@ public class ForwardTranslationalAutoTuner extends OpMode {
         double kP_small = calculatekP(BETA_SMALL);
 
         double kP = (VELOCITY_CORRECTION_AGGRESSIVENESS - 1) / K;
-
         telemetry.addData("Est tau (s)", String.format("%.4f", tau));
         telemetry.addData("Est K (in/s per power)", String.format("%.4f", K));
         telemetry.addData("Est kV", kV);
@@ -112,6 +113,8 @@ public class ForwardTranslationalAutoTuner extends OpMode {
         telemetry.addData("Drive Feedforward", "kV=" + String.format("%.4f", kV * VEL_AGGRESSIVENESS) +
                 ", kA=" + String.format("%.4f", kA * ACCEL_AGGRESSIVENESS));
         telemetry.addData("Drive Feedback", "kP=" + String.format("%.4f", kP));
+        telemetry.addData("BETA LARGE", BETA_LARGE);
+        telemetry.addData("BETA SMALL", BETA_SMALL);
     }
 
     private double calculatekP(double beta) {
