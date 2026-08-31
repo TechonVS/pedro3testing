@@ -1,10 +1,10 @@
 package org.firstinspires.ftc.teamcode.pedroPathing.control;
 
+import static com.pedropathing.utils.Utils.linearFit;
 import static org.firstinspires.ftc.teamcode.pedroPathing.Constants.foresightConfig;
 
 import android.annotation.SuppressLint;
 
-import com.bylazar.configurables.annotations.Configurable;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.math.Vector2D;
@@ -17,11 +17,11 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
 import java.util.ArrayList;
 import java.util.List;
-@Configurable
+
 @TeleOp(group = "3")
 public class StrafeTranslationalAutoTuner extends OpMode {
-    public static double BETA_LARGE = 0.05;
-    public static double BETA_SMALL = 0.0515;
+    public static double BETA_LARGE = 0.042577;
+    public static double BETA_SMALL = 0.12773;
 
     private static final double POWER = 0.4;
     private static final double RUNTIME = 1.2;
@@ -56,9 +56,11 @@ public class StrafeTranslationalAutoTuner extends OpMode {
 
     @Override
     public void start() {
+        follower.setPose(Pose.zero());
         timer.reset();
         lastTime = timer.seconds();
         follower.manual(0, POWER, 0);
+        follower.update();
     }
 
     @SuppressLint("DefaultLocale")
@@ -103,8 +105,8 @@ public class StrafeTranslationalAutoTuner extends OpMode {
         telemetry.addData("Est K (in/s per power)", String.format("%.4f", K));
         telemetry.addData("Est kV", kV);
         telemetry.addData("Est kA", kA);
-        telemetry.addData("Large Coefficients", "kP=" + String.format("%.4f", kP_large));
-        telemetry.addData("Small Coefficients", "kP=" + String.format("%.4f", kP_small));
+        telemetry.addData("Primary Strafe Translational", "kP=" + String.format("%.4f", kP_large));
+        telemetry.addData("Secondary Strafe Translational", "kP=" + String.format("%.4f", kP_small));
     }
 
     private double calculatekP(double beta) {
@@ -143,21 +145,5 @@ public class StrafeTranslationalAutoTuner extends OpMode {
         double[] linReg = linearFit(x.toArray(new Double[0]), y.toArray(new Double[0]));
         if (linReg[1] == 0) throw new IllegalArgumentException("Failed calibration.");
         this.tau = -1.0/linReg[1];
-    }
-
-    public double[] linearFit(Double[] x, Double[] y) {
-        int n = x.length;
-        double sumX = 0, sumXY = 0, sumY = 0, sumX2 = 0;
-
-        for (int i = 0; i < n; i++) {
-            sumX += x[i];
-            sumY += y[i];
-            sumXY += x[i] * y[i];
-            sumX2 += x[i] * x[i];
-        }
-
-        double m = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
-        double b = (sumY - m * sumX) / n;
-        return new double[] {b, m};
     }
 }
