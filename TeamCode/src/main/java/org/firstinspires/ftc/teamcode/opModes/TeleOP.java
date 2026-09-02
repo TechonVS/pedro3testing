@@ -19,7 +19,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
 import org.firstinspires.ftc.teamcode.Alliance;
 import org.firstinspires.ftc.teamcode.OpModeStorage;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
-import org.firstinspires.ftc.teamcode.subsystems.Drawing;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.LimeLight;
 import org.firstinspires.ftc.teamcode.subsystems.ServoTurret;
@@ -31,7 +30,6 @@ import static com.pedropathing.ivy.groups.Groups.*;
 
 import static org.firstinspires.ftc.teamcode.OpModeStorage.kp;
 import static org.firstinspires.ftc.teamcode.OpModeStorage.ks;
-import static org.firstinspires.ftc.teamcode.OpModeStorage.kt;
 import static org.firstinspires.ftc.teamcode.OpModeStorage.kv;
 import static org.firstinspires.ftc.teamcode.OpModeStorage.pose;
 
@@ -90,6 +88,7 @@ public class TeleOP extends LinearOpMode {
 //                Pose sotmGoalPose = turret.moveGoalSOTMThing(kt, follower.velocity(), follower.a);
 //                turret.setGoalPos(sotmGoalPose.x(), sotmGoalPose.y());
 //            }
+
 
             shooter.setPIDFCoeffs(kp, 0, 0, 0);
             shooter.setFeedforward(ks, kv, 0);
@@ -183,8 +182,6 @@ public class TeleOP extends LinearOpMode {
             telemetryM.addData("kV", kv);
             telemetryM.addData("kS", ks);
             telemetryM.update();
-            Drawing.drawRobot(follower.pose());
-            if (limelight.canRelocalize()) {Drawing.drawRobot(limelight.getPoseFromLimelight());}
             fieldView.update();
             telemetryData.update();
             telemetryTimer.reset();
