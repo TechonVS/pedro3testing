@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.pedroPathing;
+package org.firstinspires.ftc.teamcode.pedro;
 
 import com.pedropathing.algorithm.Foresight;
 import com.pedropathing.algorithm.ForesightConfig;
@@ -15,7 +15,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Constants {
-    public static MecanumConfig driveConfig = new MecanumConfig(
+    public static MecanumConfig drivetrainConfig = new MecanumConfig(
             c -> {
                 c.frontLeftName.set("front_left");
                 c.backLeftName.set("back_left");
@@ -38,19 +38,21 @@ public class Constants {
                 c.yPodOffset.set(2.721003331);
                 c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
                 c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+
+
             }
     );
 
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
-                Controller largeTranslationalForward = Controller.proportional(0.3898);
-                Controller smallTranslationalForward = Controller.proportional(0.1296);
-                Controller largeTranslationalLateral = Controller.proportional(0.2062);
-                Controller smallTranslationalLateral = Controller.proportional(0.0685);
+                Controller primaryTranslationalForward = Controller.proportional(0.41530285558815083);
+                Controller secondaryTranslationalForward = Controller.proportional(0.15344330804314224);
+                Controller primaryTranslationalLateral = Controller.proportional(0.6698778710467861);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.24750197388541387);
 
 
-                c.forwardTranslational.set(Controller.piecewise(smallTranslationalForward).put(2.5, largeTranslationalForward));
-                c.strafeTranslational.set(Controller.piecewise(smallTranslationalLateral).put(2.5, largeTranslationalLateral));
+                c.forwardTranslational.set(Controller.piecewise(primaryTranslationalForward).put(2.5, secondaryTranslationalForward));
+                c.strafeTranslational.set(Controller.piecewise(primaryTranslationalLateral).put(2.5, secondaryTranslationalLateral));
 
                 c.coast.set(Controller.proportionalFeedforward(0.0105).plus(Controller.staticFeedforward(0.015)));
                 c.brake.set(Controller.proportionalFeedforward(0.005));
@@ -67,7 +69,8 @@ public class Constants {
             }
     );
 
+
     public static Follower create(HardwareMap h) {
-        return new Follower(new PinpointLocalizer(h, localizerConfig), new Mecanum(h, driveConfig), new Foresight(foresightConfig));
+        return new Follower(new PinpointLocalizer(h, localizerConfig), new Mecanum(h, drivetrainConfig), new Foresight(foresightConfig));
     }
 }
